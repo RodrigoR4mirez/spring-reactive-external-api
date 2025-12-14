@@ -1,0 +1,15 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: spring-reactive-external-api
+
+external:
+  api:
+    url: https://jsonplaceholder.typicode.com
+
+logging:
+  level:
+    com.example.externalapi: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG

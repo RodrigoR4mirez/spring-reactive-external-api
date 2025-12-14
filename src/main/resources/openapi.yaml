@@ -1,0 +1,66 @@
+openapi: 3.0.3
+info:
+  title: External User Proxy API
+  description: >
+    API that acts as a proxy/middleware to an external user service.
+    Demonstrates Reactive WebClient and Header handling.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+tags:
+  - name: users
+    description: Operations about users
+
+paths:
+  /users/{id}:
+    get:
+      tags:
+        - users
+      summary: Get user by ID from external service
+      operationId: getUserById
+      parameters:
+        - name: id
+          in: path
+          description: Internal User ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: X-Request-Source
+          in: header
+          description: Source of the request (e.g., 'Mobile', 'Web'). Forwarded logic.
+          required: true
+          schema:
+            type: string
+            example: "MobileApp"
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404':
+          description: User not found in external system
+        '500':
+          description: External system error
+
+components:
+  schemas:
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          description: Full name from external provider
+        email:
+          type: string
+          format: email
+        source:
+          type: string
+          description: Echoes the X-Request-Source header
